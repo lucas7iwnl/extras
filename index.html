@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acesso aos Bônus Extras - SensiAI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-white flex items-center justify-center min-h-screen p-4">
+
+    <div class="bg-gray-800 border border-gray-700 p-8 rounded-2xl shadow-lg max-w-sm w-full text-center">
+
+        <div id="login-section">
+            <img src="https://i.imgur.com/VoOtU87.png" alt="SensiAI Logo" class="mx-auto w-24 h-auto mb-6">
+            <h1 class="text-2xl font-bold mb-2">Bônus Exclusivos</h1>
+            <p class="text-gray-400 mb-6">Insira o código que você recebeu para desbloquear seu conteúdo.</p>
+            
+            <div class="space-y-4">
+                <input id="code-input" type="text" placeholder="Digite seu código de acesso" class="w-full bg-gray-700 text-white placeholder-gray-500 border border-gray-600 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500 uppercase">
+                <button onclick="checkCode()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-lg transition duration-300">
+                    Desbloquear Bônus
+                </button>
+            </div>
+            <p id="error-message" class="text-red-500 text-sm mt-4 hidden">Código inválido. Verifique o código recebido por e-mail.</p>
+        </div>
+
+    </div>
+
+    <script>
+        function checkCode() {
+            // --- CÓDIGOS E LINKS DE REDIRECIONAMENTO ---
+            const accessCodes = {
+                'BLACKLISTPRO': 'blacklist.html',
+                'ARSENAL349': 'arsenal.html',
+                'KITVERMELHO': 'kit_full_vermelho.html'
+            };
+            // --- FIM DA PARTE EDITÁVEL ---
+
+            const userInput = document.getElementById('code-input').value.toUpperCase();
+            const errorMessage = document.getElementById('error-message');
+
+            if (accessCodes[userInput]) {
+                errorMessage.classList.add('hidden');
+                window.location.href = './' + accessCodes[userInput];
+            } else {
+                errorMessage.classList.remove('hidden');
+            }
+        }
+        
+        document.getElementById('code-input').addEventListener('keyup', function(event) {
+            if (event.key === 'Enter') {
+                event.preventDefault();
+                checkCredentials();
+            }
+        });
+    </script>
+</body>
+</html>
+
